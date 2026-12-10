@@ -8,6 +8,9 @@ SENTENCE = (
 
 
 def main() -> None:
+    # The bounty gate accepts 1-240 UTF-8 characters in one sentence.
+    assert 1 <= len(SENTENCE.encode("utf-8")) <= 240
+    assert SENTENCE.endswith(".") and SENTENCE.count(". ") == 0
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(output_dir, exist_ok=True)
     with open(os.path.join(output_dir, "entry.txt"), "w", encoding="utf-8") as f:
